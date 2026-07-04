@@ -1,0 +1,2265 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperitif | קונספט אתר</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font: "Rubik", "Noto Sans Hebrew", Arial, sans-serif;
+      --sand: #fff7e8;
+      --paper: #fffdf7;
+      --ink: #192123;
+      --muted: #66706d;
+      --line: #eadcc7;
+      --wine: #a5163f;
+      --wine-dark: #6c102c;
+      --coral: #ff6f5e;
+      --sun: #ffc857;
+      --sea: #1f9cb0;
+      --blue: #dff6f8;
+      --olive: #5f7d46;
+      --shadow: 0 22px 60px rgba(80, 48, 25, .14);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--sand);
+      color: var(--ink);
+      font-family: var(--font);
+      line-height: 1.5;
+      text-rendering: geometricPrecision;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .top-strip {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 9px 16px;
+      background: var(--sea);
+      color: #f5ffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 16px clamp(18px, 4vw, 54px);
+      background: rgba(255, 253, 247, .92);
+      border-bottom: 1px solid rgba(234, 220, 199, .82);
+      backdrop-filter: blur(16px);
+    }
+
+    .menu-button,
+    .icon-button,
+    .carousel-btn {
+      min-width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffaf0;
+      color: var(--wine-dark);
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .menu-button {
+      display: none;
+      padding: 0 14px;
+    }
+
+    .menu-button:hover,
+    .icon-button:hover,
+    .carousel-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(31, 156, 176, .42);
+      box-shadow: 0 12px 28px rgba(31, 156, 176, .13);
+    }
+
+    .brand {
+      justify-self: center;
+      color: var(--wine-dark);
+      font-size: clamp(30px, 4vw, 46px);
+      font-weight: 800;
+      letter-spacing: .01em;
+      line-height: .85;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 8px;
+      color: var(--sea);
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-align: center;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    .desktop-nav {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: -4px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(234, 215, 193, .65);
+    }
+
+    .desktop-nav a {
+      position: relative;
+      padding: 8px 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--coral);
+      transition: width .22s ease;
+    }
+
+    .desktop-nav a:hover,
+    .desktop-nav a.is-active {
+      color: var(--ink);
+    }
+
+    .desktop-nav a:hover::after,
+    .desktop-nav a.is-active::after {
+      width: 100%;
+    }
+
+    .site-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 82;
+      pointer-events: none;
+    }
+
+    .site-menu::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(25,33,35,.34);
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+
+    .menu-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(88vw, 390px);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border-left: 1px solid var(--line);
+      box-shadow: -24px 0 70px rgba(25,33,35,.18);
+      transform: translateX(105%);
+      transition: transform .25s ease;
+    }
+
+    body.menu-open .site-menu { pointer-events: auto; }
+    body.menu-open .site-menu::before { opacity: 1; }
+    body.menu-open .menu-panel { transform: translateX(0); }
+    body.menu-open { overflow: hidden; }
+
+    .menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--blue);
+      color: #0f6170;
+    }
+
+    .menu-head strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--wine-dark);
+    }
+
+    .menu-head span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .menu-links {
+      display: grid;
+      padding: 12px 18px 18px;
+    }
+
+    .menu-links a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 54px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .menu-links a::after {
+      content: "↙";
+      color: var(--coral);
+      font-size: 18px;
+    }
+
+    .menu-panel .menu-actions {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero {
+      min-height: min(720px, calc(100vh - 120px));
+      display: grid;
+      grid-template-columns: minmax(320px, 560px) 1fr;
+      align-items: center;
+      gap: clamp(28px, 5vw, 70px);
+      padding: clamp(34px, 5vw, 72px);
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 200, 87, .44), transparent 28%),
+        linear-gradient(90deg, rgba(255,247,232,.96) 0%, rgba(255,247,232,.84) 42%, rgba(255,247,232,.14) 76%),
+        url("aperitif-assets/hero-tel-aviv-summer.png") center/cover no-repeat;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--sea);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 38px;
+      height: 2px;
+      background: var(--coral);
+    }
+
+    h1 {
+      max-width: 10ch;
+      margin: 0;
+      font-size: clamp(48px, 8vw, 104px);
+      line-height: .92;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 500px;
+      margin: 24px 0 0;
+      color: #4e5754;
+      font-size: clamp(17px, 2vw, 22px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      position: relative;
+      isolation: isolate;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 14px 22px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      transform: translateX(105%);
+      transition: transform .32s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(165, 22, 63, .18);
+    }
+
+    .btn:hover::before { transform: translateX(0); }
+    .btn-primary { background: var(--wine); color: #fff; }
+    .btn-primary::before { background: var(--coral); }
+    .btn-ghost {
+      background: rgba(255,255,255,.72);
+      border-color: rgba(31,156,176,.28);
+      color: #0f6170;
+    }
+    .btn-ghost::before { background: var(--blue); }
+
+    .hero-card {
+      justify-self: start;
+      align-self: end;
+      width: min(370px, 100%);
+      padding: 18px;
+      background: rgba(255, 253, 247, .86);
+      border: 1px solid rgba(234,220,199,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card strong {
+      display: block;
+      color: var(--wine);
+      font-size: 20px;
+    }
+
+    .hero-card span { color: var(--muted); }
+
+    .section {
+      padding: clamp(46px, 7vw, 90px) clamp(18px, 4vw, 56px);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 26px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0;
+      max-width: 12ch;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.02;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .carousel-section {
+      background: linear-gradient(180deg, #fff4df, #ffe8cf);
+    }
+
+    .carousel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .collection-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(240px, 28vw);
+      gap: 14px;
+      overflow-x: auto;
+      padding: 4px 4px 16px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .tile {
+      min-height: 178px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+      padding: 22px;
+      border-radius: var(--radius);
+      background: var(--tile);
+      color: #fff;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .tile::before {
+      content: "";
+      position: absolute;
+      left: -12px;
+      bottom: -28px;
+      width: 150px;
+      height: 220px;
+      background: var(--tile-img) center bottom / contain no-repeat;
+      transform: rotate(-16deg);
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 18px 18px rgba(35, 23, 18, .24));
+      opacity: .58;
+      pointer-events: none;
+    }
+
+    .tile:nth-child(1) { --tile-img: url("aperitif-assets/products/vpa-prod-mrpb.jpg"); }
+    .tile:nth-child(2) { --tile-img: url("aperitif-assets/products/mgm-prod-dogh.jpg"); }
+    .tile:nth-child(3) { --tile-img: url("aperitif-assets/products/famey-prod-lemal.jpg"); }
+    .tile:nth-child(4) { --tile-img: url("aperitif-assets/products/montalto-bianco-sicilian-white-wine-from-the-barone-montalto-winery.jpg"); }
+    .tile:nth-child(5) { --tile-img: url("aperitif-assets/products/mgm-prod-barb.jpg"); }
+    .tile:nth-child(6) { --tile-img: url("aperitif-assets/products/barone-montalto-passivento-rosso-sicilia-doc-riserva.png"); }
+    .tile:nth-child(7) { --tile-img: url("aperitif-assets/products/mgm-prod-pass.jpg"); }
+    .tile:nth-child(8) { --tile-img: url("aperitif-assets/products/vpa-prod-mrpr.jpg"); }
+
+    .tile:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(80, 48, 25, .2);
+    }
+
+    .tile::after {
+      content: "";
+      position: absolute;
+      left: -34px;
+      bottom: -44px;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.18);
+    }
+
+    .tile strong,
+    .tile span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tile strong {
+      max-width: 8ch;
+      font-size: clamp(25px, 4vw, 39px);
+      line-height: 1.02;
+      font-weight: 800;
+    }
+
+    .tile span { font-weight: 700; }
+
+    .shop-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 12px;
+      background: rgba(255,255,255,.62);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .filter-trigger {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: flex-end;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .chip {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 10px 12px 12px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      transition: color .2s ease, border-color .2s ease;
+    }
+
+    .chip:hover,
+    .chip.is-active {
+      border-color: var(--coral);
+      color: var(--ink);
+    }
+
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .filter-panel {
+      position: sticky;
+      top: 142px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .filter-panel header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      background: var(--blue);
+      color: #0f6170;
+    }
+
+    .filter-panel h3 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .filter-heading {
+      display: grid;
+      gap: 2px;
+    }
+
+    .filter-summary {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .filter-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(23, 59, 58, .16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .filter-toggle svg {
+      width: 18px;
+      height: 18px;
+      transition: transform .2s ease;
+    }
+
+    .filter-body { padding: 2px 18px 18px; }
+
+    .filter-group {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-group:last-child { border-bottom: 0; }
+
+    .filter-title {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      color: var(--wine-dark);
+      font-weight: 700;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--coral);
+    }
+
+    .price-filter {
+      display: grid;
+      gap: 12px;
+    }
+
+    .price-values {
+      display: flex;
+      justify-content: space-between;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .range-wrap {
+      position: relative;
+      height: 32px;
+    }
+
+    .range-track {
+      position: absolute;
+      right: 0;
+      left: 0;
+      top: 14px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #eadcc7 0 14%, var(--sea) 14% 72%, #eadcc7 72% 100%);
+    }
+
+    .range-wrap input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      margin: 0;
+      appearance: none;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .range-wrap input::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 4px 12px rgba(80,48,25,.18);
+      appearance: none;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .price-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .price-presets button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: #fffaf0;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .product-card,
+    .mini-product {
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--paper), #fff6e6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,111,94,.42);
+      box-shadow: var(--shadow);
+    }
+
+    .product-art {
+      position: relative;
+      height: 258px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(31,156,176,.16), transparent 28%),
+        radial-gradient(circle at 70% 82%, rgba(255,200,87,.46), transparent 34%),
+        linear-gradient(150deg, #ffffff, #ffe0c4);
+    }
+
+    .product-art-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      padding: 7px 10px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--wine-dark);
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(80,48,25,.12);
+    }
+
+    .product-art::after {
+      content: "";
+      position: absolute;
+      right: 30%;
+      bottom: 24px;
+      width: 120px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(25,33,35,.14);
+      filter: blur(8px);
+    }
+
+    .product-photo {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: min(66%, 178px);
+      height: 218px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 20px 18px rgba(36, 25, 18, .18));
+      transform: translateY(5px);
+    }
+
+    .bottle {
+      position: relative;
+      z-index: 1;
+      width: 58px;
+      height: 188px;
+      border-radius: 22px 22px 12px 12px;
+      background: linear-gradient(90deg, rgba(255,255,255,.24), var(--bottle), rgba(0,0,0,.18));
+      box-shadow: inset 10px 0 20px rgba(255,255,255,.18), inset -12px 0 20px rgba(0,0,0,.14);
+    }
+
+    .bottle::before {
+      content: "";
+      position: absolute;
+      right: 18px;
+      top: -42px;
+      width: 22px;
+      height: 58px;
+      border-radius: 7px 7px 2px 2px;
+      background: inherit;
+    }
+
+    .bottle::after {
+      content: "";
+      position: absolute;
+      right: -14px;
+      top: 76px;
+      width: 86px;
+      height: 54px;
+      border: 1px solid rgba(25,33,35,.1);
+      background: #fffaf0;
+      box-shadow: 0 3px 8px rgba(25,33,35,.08);
+    }
+
+    .product-body { padding: 18px; }
+
+    .product-mood {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      margin-bottom: 12px;
+      padding: 6px 10px;
+      border-right: 4px solid var(--mood, var(--coral));
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: color-mix(in srgb, var(--mood, var(--coral)) 14%, white);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tags {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .tag {
+      display: inline;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    .tag + .tag::before {
+      content: " · ";
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    .product-card h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .product-card .product-note {
+      min-height: 42px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .product-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .price {
+      color: var(--wine-dark);
+      font-size: 23px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .quick-add {
+      width: 45px;
+      height: 45px;
+      border: 0;
+      border-radius: var(--radius);
+      background: var(--wine);
+      color: #fff;
+      cursor: pointer;
+      font-size: 24px;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .quick-add:hover {
+      transform: rotate(-7deg) scale(1.05);
+      background: var(--coral);
+    }
+
+    .product-page {
+      background: var(--paper);
+    }
+
+    .product-detail {
+      display: grid;
+      grid-template-columns: minmax(300px, .95fr) 1.05fr;
+      gap: clamp(24px, 5vw, 62px);
+      align-items: start;
+    }
+
+    .product-gallery {
+      position: sticky;
+      top: 150px;
+      min-height: 560px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 48% 74%, rgba(255,200,87,.38), transparent 28%),
+        linear-gradient(145deg, #ffffff, #ffe8cf);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--wine-dark);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(80,48,25,.12);
+    }
+
+    .product-gallery .bottle {
+      width: 92px;
+      height: 330px;
+      border-radius: 34px 34px 18px 18px;
+    }
+
+    .product-gallery .bottle::before {
+      right: 30px;
+      top: -80px;
+      width: 34px;
+      height: 104px;
+      border-radius: 10px 10px 3px 3px;
+    }
+
+    .product-gallery .bottle::after {
+      right: -32px;
+      top: 138px;
+      width: 156px;
+      height: 92px;
+    }
+
+    .product-gallery .product-photo {
+      width: min(68%, 330px);
+      height: 470px;
+      transform: rotate(-4deg);
+      filter: drop-shadow(0 30px 26px rgba(36, 25, 18, .22));
+    }
+
+    .product-info h2 {
+      max-width: none;
+      margin-bottom: 12px;
+    }
+
+    .product-hero-mood {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-right: 5px solid var(--mood, var(--sea));
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: color-mix(in srgb, var(--mood, var(--sea)) 14%, white);
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .product-hero-mood small {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .product-subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0 0 18px;
+    }
+
+    .product-summary {
+      padding: 18px;
+      border: 1px solid color-mix(in srgb, var(--mood, var(--sea)) 36%, var(--line));
+      border-right: 5px solid var(--mood, var(--sea));
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--mood, var(--sea)) 9%, #fffaf0);
+      color: #4e5754;
+      font-size: 17px;
+    }
+
+    .buy-box {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--sand);
+    }
+
+    .qty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty {
+      display: inline-flex;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .qty button,
+    .qty span {
+      min-width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .spec {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .spec small {
+      display: block;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .spec strong { color: var(--wine-dark); }
+
+    .related-products {
+      margin-top: 34px;
+      padding-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .related-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .related-head h3 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.05;
+    }
+
+    .related-head p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-product {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+    }
+
+    .mini-art {
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: linear-gradient(150deg, #ffffff, #ffe8cf);
+    }
+
+    .mini-art .bottle {
+      width: 28px;
+      height: 88px;
+      border-radius: 11px 11px 6px 6px;
+    }
+
+    .mini-art .bottle::before {
+      right: 9px;
+      top: -22px;
+      width: 10px;
+      height: 30px;
+    }
+
+    .mini-art .bottle::after { display: none; }
+
+    .mini-product h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .mini-product p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .guide {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 30px;
+      background: linear-gradient(135deg, var(--sea), #0f6170);
+      color: #f4ffff;
+    }
+
+    .guide p { color: rgba(244,255,255,.82); }
+
+    .guide-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .choice-engine {
+      display: grid;
+      gap: 18px;
+    }
+
+    .choice-step {
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.1);
+    }
+
+    .choice-step h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 50px;
+      margin: 0 0 16px;
+      padding: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      flex: 0 0 50px;
+      border-radius: 50%;
+      background: var(--step-color, var(--sun));
+      color: var(--step-ink, #563b00);
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(0,0,0,.16);
+    }
+
+    .step-arrow {
+      display: none;
+    }
+
+    .step-label {
+      display: grid;
+      gap: 2px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .step-label small {
+      color: rgba(244,255,255,.72);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .choice-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice-pill {
+      min-height: 70px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-right: 4px solid rgba(255,255,255,.28);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      background: rgba(255,255,255,.1);
+      color: #f4ffff;
+      cursor: pointer;
+      font-weight: 700;
+      text-align: right;
+      transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    }
+
+    .choice-pill small {
+      display: block;
+      margin-top: 4px;
+      color: rgba(244,255,255,.72);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .choice-pill:hover,
+    .choice-pill.is-selected {
+      transform: translateY(-1px);
+      border-color: var(--sun);
+      border-right-color: var(--sun);
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(255,200,87,.18);
+    }
+
+    .choice-pill.is-selected small { color: rgba(255,255,255,.82); }
+
+    .recommendation-panel {
+      padding: 18px;
+      border-radius: var(--radius);
+      background: rgba(255,253,247,.96);
+      color: var(--ink);
+      box-shadow: 0 18px 42px rgba(0,0,0,.14);
+    }
+
+    .recommendation-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .recommendation-title .step-badge {
+      width: 46px;
+      height: 46px;
+      flex-basis: 46px;
+      background: var(--wine);
+      color: #fff;
+    }
+
+    .recommendation-panel h3 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .recommendation-panel p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .recommendation-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .recommendation-card {
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+    }
+
+    .recommendation-card strong {
+      display: block;
+      min-height: 42px;
+      line-height: 1.25;
+    }
+
+    .recommendation-card span {
+      display: block;
+      margin: 6px 0 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .guide-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.1);
+    }
+
+    .guide-item b {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sun);
+      color: #563b00;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    .cart-drawer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(25,33,35,.34);
+      opacity: 0;
+      transition: opacity .22s ease;
+    }
+
+    .cart-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: min(430px, 94vw);
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      box-shadow: -24px 0 60px rgba(25,33,35,.18);
+      transform: translateX(-105%);
+      transition: transform .28s ease;
+    }
+
+    body.cart-open .cart-drawer { pointer-events: auto; }
+    body.cart-open .cart-drawer::before { opacity: 1; }
+    body.cart-open .cart-panel { transform: translateX(0); }
+
+    .cart-head,
+    .cart-foot {
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-head h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .cart-body {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+    }
+
+    .free-shipping {
+      padding: 14px;
+      border-radius: var(--radius);
+      background: var(--blue);
+      color: #0f6170;
+      font-weight: 700;
+    }
+
+    .progress {
+      height: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+      border-radius: 999px;
+      background: rgba(15,97,112,.15);
+    }
+
+    .progress span {
+      display: block;
+      width: 72%;
+      height: 100%;
+      background: var(--sea);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cart-thumb {
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: #ffe8cf;
+    }
+
+    .cart-thumb .bottle {
+      width: 24px;
+      height: 78px;
+      border-radius: 10px 10px 5px 5px;
+    }
+
+    .cart-thumb .bottle::before {
+      right: 8px;
+      top: -20px;
+      width: 9px;
+      height: 26px;
+    }
+
+    .cart-thumb .bottle::after { display: none; }
+
+    .cart-item h4 {
+      margin: 0 0 5px;
+      font-size: 16px;
+    }
+
+    .upsell {
+      margin-top: 16px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fffaf0;
+    }
+
+    .cart-foot {
+      border-top: 1px solid var(--line);
+      border-bottom: 0;
+    }
+
+    .subtotal {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .site-footer {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 28px;
+      padding: clamp(42px, 6vw, 72px) clamp(18px, 4vw, 56px);
+      background: #171c1d;
+      color: #fff7e8;
+    }
+
+    .footer-brand {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+
+    .site-footer p,
+    .site-footer a {
+      color: rgba(255,247,232,.72);
+    }
+
+    .site-footer h4 {
+      margin: 0 0 12px;
+      color: #fff;
+      font-size: 17px;
+    }
+
+    .site-footer ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      right: 12px;
+      left: 12px;
+      bottom: 12px;
+      z-index: 40;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(255,253,247,.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 48px rgba(80,48,25,.22);
+      backdrop-filter: blur(12px);
+    }
+
+    .mobile-bar .btn { flex: 1; }
+
+    @media (max-width: 1020px) {
+      .site-header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+      .menu-button { display: inline-flex; }
+      .desktop-nav { display: none; }
+      .hero {
+        min-height: 650px;
+        grid-template-columns: 1fr;
+        align-items: end;
+        background:
+          linear-gradient(0deg, rgba(255,247,232,.98) 0%, rgba(255,247,232,.78) 52%, rgba(255,247,232,.12) 100%),
+          url("aperitif-assets/hero-tel-aviv-summer.png") center/cover no-repeat;
+      }
+      .hero-card { display: none; }
+      .collection-track { grid-auto-columns: minmax(238px, 42vw); }
+      .shop-layout { grid-template-columns: 1fr; }
+      .filter-panel { position: static; }
+      .filter-panel header { cursor: pointer; }
+      .filter-toggle { display: inline-flex; }
+      .filter-panel .filter-body { display: none; }
+      .filter-panel.is-open .filter-body { display: block; }
+      .filter-panel.is-open .filter-toggle svg { transform: rotate(180deg); }
+      .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-detail { grid-template-columns: 1fr; }
+      .product-gallery { position: static; min-height: clamp(360px, 54vw, 460px); }
+      .related-grid { grid-template-columns: 1fr; }
+      .guide { grid-template-columns: 1fr; }
+      .recommendation-grid { grid-template-columns: 1fr; }
+      .site-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mobile-bar { display: flex; }
+      body { padding-bottom: 82px; }
+    }
+
+    @media (max-width: 640px) {
+      .top-strip { font-size: 13px; }
+      .site-header { padding: 12px 14px; gap: 10px; }
+      .menu-button span { display: none; }
+      .brand { font-size: 27px; justify-self: start; min-width: 0; }
+      .brand span { font-size: 10px; }
+      .header-actions { gap: 7px; }
+      .header-actions .icon-button:first-child { display: none; }
+      .hero { min-height: 590px; padding: 22px 18px 34px; }
+      h1 { font-size: 51px; }
+      .hero-actions .btn { width: 100%; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 10px; }
+      .carousel-head { align-items: end; }
+      .collection-track { grid-auto-columns: 82%; }
+      .shop-toolbar { align-items: stretch; flex-direction: column; }
+      .filter-trigger { width: 100%; }
+      .quick-filters { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+      .chip { white-space: nowrap; }
+      .filter-panel header,
+      .filter-block,
+      .price-range { padding-inline: 16px; }
+      .choice-options { grid-template-columns: 1fr; }
+      .choice-step { padding: 14px; }
+      .choice-step h3,
+      .recommendation-title {
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .step-badge {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+        font-size: 20px;
+      }
+      .step-label { font-size: 20px; line-height: 1.05; }
+      .step-label small { font-size: 12px; }
+      .recommendation-title .step-badge {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+      }
+      .recommendation-panel h3 { font-size: 20px; }
+      .recommendation-panel { padding: 15px; }
+      .products { grid-template-columns: 1fr; }
+      .product-art { height: 230px; }
+      .product-row {
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .product-row .price { white-space: nowrap; }
+      .product-copy h2 { font-size: 30px; }
+      .product-actions { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .related-head { display: block; }
+      .related-head p { margin-top: 8px; }
+      .site-footer { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .site-header { grid-template-columns: 42px minmax(0, 1fr) auto; }
+      .brand { font-size: 24px; }
+      .brand span { display: none; }
+      .icon-button,
+      .menu-button {
+        width: 42px;
+        height: 42px;
+      }
+      h1 { font-size: 43px; }
+      .hero-copy p { font-size: 17px; }
+      .collection-track { grid-auto-columns: 88%; }
+      .product-gallery { min-height: 330px; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .mobile-bar {
+        right: 8px;
+        left: 8px;
+        bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">משלוח חינם מעל 350 ש"ח <span>|</span> יין שנבחר טוב, עד הדלת</div>
+
+  <header class="site-header">
+    <button class="menu-button menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>תפריט</span>
+    </button>
+
+    <a class="brand" href="#">Aperitif <span>Tel Aviv wine shop</span></a>
+
+    <div class="header-actions">
+      <button class="icon-button" aria-label="חיפוש"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg></button>
+      <button class="icon-button cart-toggle" aria-label="עגלה"><svg viewBox="0 0 24 24"><path d="M6 8h14l-1.4 9H7.2L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button>
+    </div>
+
+    <nav class="desktop-nav" aria-label="תפריט ראשי">
+      <a class="is-active" href="#home">ראשי</a>
+      <a href="#collections">קולקציות</a>
+      <a href="#shop">חנות היין</a>
+      <a href="#filters">מסננים</a>
+      <a href="#product">דף מוצר</a>
+      <a href="#footer">יצירת קשר</a>
+    </nav>
+  </header>
+
+  <div class="site-menu" aria-hidden="true">
+    <aside class="menu-panel" role="dialog" aria-label="תפריט ניווט">
+      <div class="menu-head">
+        <div>
+          <strong>Aperitif</strong>
+          <span>תפריט האתר</span>
+        </div>
+        <button class="icon-button menu-close" aria-label="סגור תפריט">×</button>
+      </div>
+      <nav class="menu-links" aria-label="תפריט מובייל">
+        <a href="#home">ראשי</a>
+        <a href="#collections">קולקציות</a>
+        <a href="#shop">חנות היין</a>
+        <a href="#filters">מסננים</a>
+        <a href="#product">דף מוצר</a>
+        <a href="#guide">מנוע בחירה</a>
+        <a href="#footer">יצירת קשר</a>
+      </nav>
+      <div class="menu-actions">
+        <a class="btn btn-primary" href="#shop">לקנות יין</a>
+        <button class="btn btn-ghost cart-toggle" type="button">פתיחת עגלה</button>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <span class="kicker">אפריטיף תל אביב</span>
+        <h1>יין טוב לרגעים יפים</h1>
+        <p>בחירה נגישה של יינות מצרפת, איטליה, ישראל ופורטוגל. מראה בהיר, ים־תיכוני וקליל, אבל שפה שמתאימה לכל השנה.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#shop">לקנות יין <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn btn-ghost" href="#filters">לסינון מהיר</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <strong>3 בקבוקים ב־129 ש"ח</strong>
+        <span>קולקציה מהירה לאירוח, מתנה קטנה או מילוי מדף בלי לחשוב יותר מדי.</span>
+      </aside>
+    </section>
+
+    <section class="section carousel-section" id="collections">
+      <div class="carousel-head">
+        <div>
+          <span class="kicker">קולקציות</span>
+          <h2>בחירות שקל להבין</h2>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn" data-scroll="next" aria-label="הזז שמאלה"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button class="carousel-btn" data-scroll="prev" aria-label="הזז ימינה"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="collection-track" id="collectionTrack" aria-label="קרוסלת קולקציות">
+        <a class="tile" style="--tile:#ff6f5e" href="#"><strong>רוזה קליל</strong><span>פותחים קר</span></a>
+        <a class="tile" style="--tile:#1f9cb0" href="#"><strong>לבן לפתיחה קלה</strong><span>נקי ורענן</span></a>
+        <a class="tile" style="--tile:#a5163f" href="#"><strong>3 ב־129</strong><span>הבחירה המהירה</span></a>
+        <a class="tile" style="--tile:#5f7d46" href="#"><strong>ישראלי מומלץ</strong><span>מקומי ומדויק</span></a>
+        <a class="tile" style="--tile:#22201b" href="#"><strong>אדום לארוחה</strong><span>לא כבד מדי</span></a>
+        <a class="tile" style="--tile:#c99d54" href="#"><strong>עד 79 ש"ח</strong><span>תמורה טובה</span></a>
+        <a class="tile" style="--tile:#7b4db8" href="#"><strong>יין למתנה</strong><span>נראה טוב, שותה טוב</span></a>
+        <a class="tile" style="--tile:#d75d86" href="#"><strong>אורחים בדרך</strong><span>בקבוקים בטוחים</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-head">
+        <div>
+          <span class="kicker">החנות</span>
+          <h2>בקבוקים שקל לבחור</h2>
+        </div>
+        <p>המסנן גלוי וברור, הכרטיסים נקיים, והקנייה נשארת קרובה. המראה בהיר וחם, אבל הטקסטים לא תלויים בעונה.</p>
+      </div>
+
+      <div class="shop-toolbar">
+        <button class="btn filter-trigger" id="filters">מסננים <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+        <div class="quick-filters" aria-label="מסננים מהירים">
+          <button class="chip is-active">הכל</button>
+          <button class="chip">רוזה</button>
+          <button class="chip">לבן</button>
+          <button class="chip">מבעבע</button>
+          <button class="chip">עד 79 ש"ח</button>
+          <button class="chip">מארזים</button>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filter-panel" aria-label="פאנל מסננים">
+          <header>
+            <div class="filter-heading">
+              <h3>מסנן יינות</h3>
+              <span class="filter-summary">12 תוצאות</span>
+            </div>
+            <button class="filter-toggle" type="button" aria-label="פתח וסגור מסנן" aria-expanded="false">
+              <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </header>
+          <div class="filter-body">
+            <div class="filter-group">
+              <div class="filter-title">סוג יין <span>+</span></div>
+              <label class="check"><input type="checkbox"> רוזה</label>
+              <label class="check"><input type="checkbox"> לבן</label>
+              <label class="check"><input type="checkbox"> מבעבע</label>
+            </div>
+            <div class="filter-group price-filter">
+              <div class="filter-title">טווח מחיר <span>₪40 - ₪150</span></div>
+              <div class="price-values"><span>₪40</span><span>₪150</span></div>
+              <div class="range-wrap" aria-label="בר מחיר">
+                <div class="range-track"></div>
+                <input type="range" min="0" max="250" value="40" aria-label="מחיר מינימום">
+                <input type="range" min="0" max="250" value="150" aria-label="מחיר מקסימום">
+              </div>
+              <div class="price-presets">
+                <button>עד 79</button>
+                <button>80-149</button>
+                <button>150+</button>
+              </div>
+            </div>
+            <div class="filter-group">
+              <div class="filter-title">אופי <span>+</span></div>
+              <label class="check"><input type="checkbox"> קליל ורענן</label>
+              <label class="check"><input type="checkbox"> יבש ונקי</label>
+              <label class="check"><input type="checkbox"> פירותי</label>
+            </div>
+            <div class="filter-group">
+              <div class="filter-title">מתאים ל... <span>+</span></div>
+              <label class="check"><input type="checkbox"> אירוח</label>
+              <label class="check"><input type="checkbox"> מתנה</label>
+              <label class="check"><input type="checkbox"> ארוחה קלה</label>
+            </div>
+            <button class="btn btn-primary" style="width:100%">הצג תוצאות</button>
+          </div>
+        </aside>
+
+        <div class="products">
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">בחירה קלה</span>
+              <img class="product-photo" src="aperitif-assets/products/vpa-prod-mrpb.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#ff6f5e">רענן וקליל</div>
+              <h3>רוזה פתיחה קלה</h3>
+              <p class="product-note">טוב לאירוח, מתנה קטנה או בקבוק ראשון לשולחן.</p>
+              <div class="product-row"><span class="price">₪59</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">משתלם</span>
+              <img class="product-photo" src="aperitif-assets/products/images (4).jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#1f9cb0">יבש ונקי</div>
+              <h3>לואר 360 שנין בלאן</h3>
+              <p class="product-note">לבן חד ונעים שמתאים לאוכל קל ולפתיחה מהירה.</p>
+              <div class="product-row"><span class="price">₪59</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">פותח ערב</span>
+              <img class="product-photo" src="aperitif-assets/products/mgm-prod-dogh.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#ffc857">מבעבע ועדין</div>
+              <h3>פינו גריג'יו ספומאנטה</h3>
+              <p class="product-note">בועות קלילות לרגעים שבהם רוצים משהו קצת חגיגי.</p>
+              <div class="product-row"><span class="price">₪65</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">אורחים בדרך</span>
+              <img class="product-photo" src="aperitif-assets/products/famey-prod-lemal.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#a5163f">אדום רך</div>
+              <h3>מרלו פתיחה רכה</h3>
+              <p class="product-note">אדום נעים שלא משתלט, טוב לאוכל ולשיחה.</p>
+              <div class="product-row"><span class="price">₪72</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">מקומי</span>
+              <img class="product-photo" src="aperitif-assets/products/montalto-bianco-sicilian-white-wine-from-the-barone-montalto-winery.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#5f7d46">ישראלי רענן</div>
+              <h3>לבן ישראלי רענן</h3>
+              <p class="product-note">בקבוק מקומי חד ונקי שמתאים כמעט לכל שולחן.</p>
+              <div class="product-row"><span class="price">₪72</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">מתנה טובה</span>
+              <img class="product-photo" src="aperitif-assets/products/mgm-prod-barb.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#7b4db8">מיוחד ונגיש</div>
+              <h3>נביולו אלגנטי</h3>
+              <p class="product-note">בחירה קצת יותר מיוחדת למי שכבר אוהב יין.</p>
+              <div class="product-row"><span class="price">₪99</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">עד 79</span>
+              <img class="product-photo" src="aperitif-assets/products/vpa-prod-mrpr.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#d75d86">פירותי ונעים</div>
+              <h3>רוזה פירותי</h3>
+              <p class="product-note">נגיש, צבעוני ונעים לפתיחה בלי יותר מדי טקס.</p>
+              <div class="product-row"><span class="price">₪69</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">לארוחה</span>
+              <img class="product-photo" src="aperitif-assets/products/mgm-prod-pass.jpg" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#22201b">עמוק ומאוזן</div>
+              <h3>אדום לארוחת ערב</h3>
+              <p class="product-note">קצת יותר עומק, עדיין נעים ולא כבד מדי.</p>
+              <div class="product-row"><span class="price">₪89</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-art">
+              <span class="product-art-badge">למארז</span>
+              <img class="product-photo" src="aperitif-assets/products/barone-montalto-passivento-rosso-sicilia-doc-riserva.png" alt="בקבוק יין">
+            </div>
+            <div class="product-body">
+              <div class="product-mood" style="--mood:#c99d54">ארומטי</div>
+              <h3>לבן ארומטי</h3>
+              <p class="product-note">פרחוני, נעים ומוסיף גיוון טוב למארז.</p>
+              <div class="product-row"><span class="price">₪79</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product-page" id="product">
+      <div class="section-head">
+        <div>
+          <span class="kicker">דף מוצר</span>
+          <h2>החלטה מהירה בלי עומס</h2>
+        </div>
+        <p>דף מוצר שמסביר את היין בשפה של לקוח: טעם, התאמה, מחיר, וכפתור קנייה ברור.</p>
+      </div>
+
+      <div class="product-detail">
+        <div class="product-gallery">
+          <img class="product-photo" src="aperitif-assets/products/images (4).jpg" alt="בקבוק יין">
+        </div>
+        <div class="product-info" style="--mood:#1f9cb0">
+          <div class="product-hero-mood">יבש ונקי <small>צבע עקבי לפי אופי היין</small></div>
+          <div class="tags"><span class="tag">לבן יבש</span><span class="tag">צרפת</span><span class="tag">עמק הלואר</span></div>
+          <h2>לואר 360 שנין בלאן</h2>
+          <p class="product-subtitle">יין לבן רענן, נקי ונעים לשתייה. מתאים לפתיחה קלה, ארוחה לא כבדה או בקבוק שתמיד טוב שיהיה קר במקרר.</p>
+
+          <div class="product-summary">
+            <strong>בקצרה:</strong> הדרי, פרחוני ורענן. עובד טוב עם דגים, גבינות, ירקות, סלטים וערב קל.
+          </div>
+
+          <div class="buy-box">
+            <div class="qty-row">
+              <span class="price">₪59</span>
+              <div class="qty" aria-label="כמות">
+                <button aria-label="הפחת כמות">−</button>
+                <span>1</span>
+                <button aria-label="הוסף כמות">+</button>
+              </div>
+            </div>
+            <button class="btn btn-primary cart-toggle">הוסיפו לעגלה</button>
+            <button class="btn btn-ghost">קנה עכשיו</button>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec"><small>זן</small><strong>שנין בלאן</strong></div>
+            <div class="spec"><small>אזור</small><strong>לואר</strong></div>
+            <div class="spec"><small>גוף</small><strong>קל־בינוני</strong></div>
+            <div class="spec"><small>הגשה</small><strong>קר</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="related-products" aria-label="מוצרים מומלצים">
+        <div class="related-head">
+          <h3>עוד באותו סגנון</h3>
+          <p>המלצות שממשיכות את אותו קו טעם, מחיר ורגע שימוש, כדי להקל על השלמת מארז או בחירת בקבוק נוסף.</p>
+        </div>
+        <div class="related-grid">
+          <article class="mini-product">
+            <div class="mini-art"><div class="bottle" style="--bottle:#d98e9d"></div></div>
+            <div>
+              <h4>רוזה פתיחה קלה</h4>
+              <p>קליל, רענן ומתאים לאירוח.</p>
+              <div class="product-row"><span class="price">₪59</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+          <article class="mini-product">
+            <div class="mini-art"><div class="bottle" style="--bottle:#f0c45c"></div></div>
+            <div>
+              <h4>פינו גריג'יו ספומאנטה</h4>
+              <p>מבעבע עדין, טוב לפתיחה.</p>
+              <div class="product-row"><span class="price">₪65</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+          <article class="mini-product">
+            <div class="mini-art"><div class="bottle" style="--bottle:#5f7d46"></div></div>
+            <div>
+              <h4>לבן ישראלי רענן</h4>
+              <p>יבש, נקי, עם חמיצות טובה.</p>
+              <div class="product-row"><span class="price">₪72</span><button class="quick-add cart-toggle" aria-label="הוסף לעגלה">+</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guide" id="guide">
+      <div>
+        <span class="kicker">איך בוחרים</span>
+        <h2>לפי רגע, לא לפי מילון יין</h2>
+        <p>מנוע בחירה קצר שמתחיל בשאלה אנושית: מה הרגע? אחר כך בוחרים סגנון, ומקבלים כיוון מוצרים בלי לפתוח קטלוג שלם.</p>
+      </div>
+      <div class="choice-engine" aria-label="מנוע בחירת יין">
+        <div class="choice-step" style="--step-color:#ff9a64; --step-ink:#3f2317">
+          <h3><span class="step-badge">1</span><span class="step-label">בחרו רגע<small>מה הסיטואציה שעל השולחן?</small></span></h3>
+          <div class="choice-options" data-choice-group="moment">
+            <button class="choice-pill is-selected" data-choice="אירוח">אירוח<small>בקבוק בטוח לשולחן</small></button>
+            <button class="choice-pill" data-choice="ארוחה">ארוחה<small>משהו שמתאים לאוכל</small></button>
+            <button class="choice-pill" data-choice="מתנה">מתנה<small>נראה טוב ומרגיש מיוחד</small></button>
+            <button class="choice-pill" data-choice="פתיחה קלה">פתיחה קלה<small>בלי לחשוב יותר מדי</small></button>
+            <button class="choice-pill" data-choice="מארז">מארז<small>כמה בקבוקים שעובדים יחד</small></button>
+          </div>
+        </div>
+
+        <div class="choice-step" style="--step-color:#8bd0d8; --step-ink:#143f3e">
+          <h3><span class="step-badge">2</span><span class="step-label">בחרו סגנון<small>איזה כיוון טעם מתאים לכם?</small></span></h3>
+          <div class="choice-options" data-choice-group="style">
+            <button class="choice-pill is-selected" data-choice="קליל ורענן">קליל ורענן<small>פתיחה נעימה, לא כבדה</small></button>
+            <button class="choice-pill" data-choice="יבש ונקי">יבש ונקי<small>חד, פשוט ומדויק</small></button>
+            <button class="choice-pill" data-choice="פירותי">פירותי<small>נגיש, רך ומזמין</small></button>
+            <button class="choice-pill" data-choice="אדום רך">אדום רך<small>אדום בלי עומס</small></button>
+            <button class="choice-pill" data-choice="מבעבע">מבעבע<small>פותח את הערב</small></button>
+          </div>
+        </div>
+
+        <div class="recommendation-panel">
+          <div class="recommendation-title">
+            <span class="step-badge">3</span>
+            <h3 id="choiceTitle">מצאנו כיוון לאירוח</h3>
+          </div>
+          <p id="choiceText">בחירה קלילה ורעננה שמתאימה לפתיחה מהירה, שולחן עם כמה אנשים, ובקבוקים שלא צריך להסביר יותר מדי.</p>
+          <div class="recommendation-grid">
+            <article class="recommendation-card">
+              <strong id="recOneName">לואר 360 שנין בלאן</strong>
+              <span id="recOneText">הכי מתאים: לבן יבש ורענן.</span>
+              <button class="btn btn-primary cart-toggle" style="width:100%">הוסיפו</button>
+            </article>
+            <article class="recommendation-card">
+              <strong id="recTwoName">רוזה פתיחה קלה</strong>
+              <span id="recTwoText">עוד אופציה קלילה לשולחן.</span>
+              <button class="btn btn-ghost cart-toggle" style="width:100%">הוסיפו</button>
+            </article>
+            <article class="recommendation-card">
+              <strong id="recThreeName">פינו גריג'יו ספומאנטה</strong>
+              <span id="recThreeText">שדרוג קטן עם מבעבע.</span>
+              <button class="btn btn-ghost cart-toggle" style="width:100%">הוסיפו</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div>
+      <div class="footer-brand">Aperitif</div>
+      <p>חנות יין תל אביבית לארוחות, למתנות ולרגעים שמתחילים בבקבוק טוב.</p>
+    </div>
+    <div>
+      <h4>חנות</h4>
+      <ul>
+        <li><a href="#shop">כל היינות</a></li>
+        <li><a href="#collections">קולקציות</a></li>
+        <li><a href="#filters">מסננים</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>שירות</h4>
+      <ul>
+        <li><a href="#">משלוחים והחזרות</a></li>
+        <li><a href="#">תקנון</a></li>
+        <li><a href="#">נגישות</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>דברו איתנו</h4>
+      <ul>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Tel Aviv</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="cart-drawer" aria-hidden="true">
+    <div class="cart-panel" role="dialog" aria-label="עגלה">
+      <div class="cart-head">
+        <h3>העגלה שלך</h3>
+        <button class="icon-button cart-close" aria-label="סגור עגלה">×</button>
+      </div>
+      <div class="cart-body">
+        <div class="free-shipping">
+          חסרים לך ₪82 למשלוח חינם
+          <div class="progress"><span></span></div>
+        </div>
+        <div class="cart-item">
+          <div class="cart-thumb"><div class="bottle" style="--bottle:#b7c66b"></div></div>
+          <div>
+            <h4>לואר 360 שנין בלאן</h4>
+            <div class="tags"><span class="tag">לבן</span><span class="tag">יבש</span></div>
+            <div class="product-row"><span>כמות: 1</span><strong>₪59</strong></div>
+          </div>
+        </div>
+        <div class="cart-item">
+          <div class="cart-thumb"><div class="bottle" style="--bottle:#d98e9d"></div></div>
+          <div>
+            <h4>רוזה פתיחה קלה</h4>
+            <div class="tags"><span class="tag">רוזה</span><span class="tag">קליל</span></div>
+            <div class="product-row"><span>כמות: 2</span><strong>₪118</strong></div>
+          </div>
+        </div>
+        <div class="upsell">
+          <strong>השלימו למארז</strong>
+          <p>עוד בקבוק אחד ואתם במבצע 3 בקבוקים.</p>
+          <button class="btn btn-ghost" style="width:100%">הוסיפו מבעבע קל</button>
+        </div>
+      </div>
+      <div class="cart-foot">
+        <div class="subtotal"><span>סיכום ביניים</span><span>₪177</span></div>
+        <button class="btn btn-primary" style="width:100%">לתשלום</button>
+        <button class="btn btn-ghost cart-close" style="width:100%; margin-top:10px">המשיכו לקנות</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-bar" aria-label="פעולות מהירות">
+    <a class="btn btn-primary" href="#shop">לקנות יין</a>
+    <a class="btn btn-ghost" href="#filters">מסנן</a>
+  </div>
+
+  <script>
+    const track = document.querySelector("#collectionTrack");
+    document.querySelectorAll("[data-scroll]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const direction = button.dataset.scroll === "next" ? -1 : 1;
+        track.scrollBy({ left: direction * track.clientWidth * 0.78, behavior: "smooth" });
+      });
+    });
+
+    const openCart = () => {
+      closeMenu?.();
+      document.body.classList.add("cart-open");
+    };
+    const closeCart = () => document.body.classList.remove("cart-open");
+    document.querySelectorAll(".cart-toggle").forEach((button) => button.addEventListener("click", openCart));
+    document.querySelectorAll(".cart-close").forEach((button) => button.addEventListener("click", closeCart));
+    document.querySelector(".cart-drawer").addEventListener("click", (event) => {
+      if (event.target.classList.contains("cart-drawer")) closeCart();
+    });
+
+    const siteMenu = document.querySelector(".site-menu");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const menuClose = document.querySelector(".menu-close");
+
+    function openMenu() {
+      document.body.classList.add("menu-open");
+      siteMenu?.setAttribute("aria-hidden", "false");
+      menuToggle?.setAttribute("aria-expanded", "true");
+    }
+
+    function closeMenu() {
+      document.body.classList.remove("menu-open");
+      siteMenu?.setAttribute("aria-hidden", "true");
+      menuToggle?.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle?.addEventListener("click", openMenu);
+    menuClose?.addEventListener("click", closeMenu);
+    siteMenu?.addEventListener("click", (event) => {
+      if (event.target.classList.contains("site-menu")) closeMenu();
+    });
+    document.querySelectorAll(".menu-links a, .menu-actions a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    const choiceState = {
+      moment: "אירוח",
+      style: "קליל ורענן"
+    };
+
+    const recommendations = {
+      "קליל ורענן": [
+        ["לואר 360 שנין בלאן", "הכי מתאים: לבן יבש ורענן."],
+        ["רוזה פתיחה קלה", "עוד אופציה קלילה לשולחן."],
+        ["פינו גריג'יו ספומאנטה", "שדרוג קטן עם מבעבע."]
+      ],
+      "יבש ונקי": [
+        ["לבן ישראלי רענן", "חד, נקי ומתאים לאוכל."],
+        ["שנין בלאן לואר", "יבש עם חמיצות טובה."],
+        ["פינו גריג'יו", "בחירה בטוחה וקלילה."]
+      ],
+      "פירותי": [
+        ["רוזה פירותי", "נגיש, רך ומתאים לפתיחה."],
+        ["אדום קל", "פירות אדומים בלי כבדות."],
+        ["לבן ארומטי", "פרחוני ונעים לשתייה."]
+      ],
+      "אדום רך": [
+        ["מרלו קל", "אדום רך לארוחה."],
+        ["נביולו פתיחה", "אלגנטי ולא כבד."],
+        ["אדום ישראלי", "מקומי, מאוזן ונעים."]
+      ],
+      "מבעבע": [
+        ["פינו גריג'יו ספומאנטה", "הכי מתאים לפתיחה חגיגית."],
+        ["מבעבע רוזה", "קליל וצבעוני."],
+        ["פרוסקו יבש", "נקי, חד ומרענן."]
+      ]
+    };
+
+    const updateChoice = () => {
+      const list = recommendations[choiceState.style] || recommendations["קליל ורענן"];
+      document.querySelector("#choiceTitle").textContent = `מצאנו כיוון ל${choiceState.moment}`;
+      document.querySelector("#choiceText").textContent = `${choiceState.style} שמתאים ל${choiceState.moment}: בחירה ברורה, נעימה לשתייה וקלה להשלמת מארז.`;
+      [
+        ["#recOneName", "#recOneText", list[0]],
+        ["#recTwoName", "#recTwoText", list[1]],
+        ["#recThreeName", "#recThreeText", list[2]]
+      ].forEach(([nameSelector, textSelector, item]) => {
+        document.querySelector(nameSelector).textContent = item[0];
+        document.querySelector(textSelector).textContent = item[1];
+      });
+    };
+
+    document.querySelectorAll(".choice-options").forEach((group) => {
+      group.addEventListener("click", (event) => {
+        const button = event.target.closest(".choice-pill");
+        if (!button) return;
+        group.querySelectorAll(".choice-pill").forEach((pill) => pill.classList.remove("is-selected"));
+        button.classList.add("is-selected");
+        choiceState[group.dataset.choiceGroup] = button.dataset.choice;
+        updateChoice();
+      });
+    });
+
+    const filterPanel = document.querySelector(".filter-panel");
+    const filterToggle = document.querySelector(".filter-toggle");
+    const filterHeader = document.querySelector(".filter-panel header");
+    const filterTrigger = document.querySelector(".filter-trigger");
+    const tabletFilterQuery = window.matchMedia("(max-width: 1020px)");
+
+    function setFilterOpen(isOpen) {
+      filterPanel?.classList.toggle("is-open", isOpen);
+      filterToggle?.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function toggleFilter() {
+      if (!tabletFilterQuery.matches) return;
+      setFilterOpen(!filterPanel.classList.contains("is-open"));
+    }
+
+    filterHeader?.addEventListener("click", toggleFilter);
+    filterTrigger?.addEventListener("click", (event) => {
+      if (!tabletFilterQuery.matches) return;
+      event.preventDefault();
+      setFilterOpen(true);
+      filterPanel?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    tabletFilterQuery.addEventListener("change", (event) => {
+      setFilterOpen(!event.matches);
+    });
+
+    setFilterOpen(!tabletFilterQuery.matches);
+  </script>
+</body>
+</html>
